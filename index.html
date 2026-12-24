@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ôn tập KHTN 7 - Bài 3 & 4 (80 câu TNKQ)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#eef2f7;color:#1f2937;line-height:1.6;padding:16px;
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none}
+.wrap{max-width:900px;margin:0 auto;transition:filter .25s}
+header{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:16px;padding:22px;text-align:center;box-shadow:0 8px 24px rgba(37,99,235,.25)}
+header .date{font-size:.95rem;font-weight:600;opacity:.92;margin-bottom:6px}
+header h1{font-size:1.35rem;margin-bottom:4px;letter-spacing:.3px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.info{display:flex;gap:12px;flex-wrap:wrap}
+.info .field{flex:1;min-width:200px}
+label.lbl{font-weight:700;font-size:.9rem;display:block;margin-bottom:5px;color:#334155}
+input[type=text]{width:100%;padding:12px 13px;border:2px solid #dbe3ee;border-radius:10px;font-size:16px;outline:none;transition:.2s;font-family:inherit;-webkit-appearance:none}
+input[type=text]:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.status-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;background:#f8fafc;border:1.5px solid #e6ebf3;border-radius:12px;padding:12px 14px;margin-top:14px}
+.status-bar .item{font-weight:700;font-size:.92rem;color:#1e293b;display:flex;align-items:center;gap:6px}
+.status-bar .item .val{color:#dc2626;font-weight:900;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.status-bar .item .val.ok{color:#16a34a}
+.status-bar .item .val.warn{color:#f59e0b}
+.status-bar .item .val.danger{color:#dc2626;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.part-title{background:#f1f5ff;border-left:5px solid #2563eb;padding:11px 15px;border-radius:8px;font-weight:800;color:#1e40af;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:.95rem}
+.part-title .pt{font-size:.8rem;font-weight:700;color:#64748b}
+.q{padding:14px;border:1.5px solid #e6ebf3;border-radius:12px;margin-bottom:12px;background:#fcfdff}
+.qtext{font-weight:600;margin-bottom:10px;font-size:1rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:9px;padding:12px 13px;border:1.5px solid #dbe3ee;border-radius:10px;cursor:pointer;transition:.15s;background:#fff;font-size:.98rem;min-height:48px}
+.opt:active{background:#f0f5ff;border-color:#93b4f5}
+.opt input{accent-color:#2563eb;width:20px;height:20px;cursor:pointer;flex-shrink:0}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fill input{max-width:100%;font-size:1.1rem;font-weight:600;text-align:center;letter-spacing:.5px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+button{flex:1;min-width:150px;padding:16px;border:none;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;transition:.2s;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#btnSubmit{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;box-shadow:0 6px 18px rgba(37,99,235,.3)}
+#btnSend{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;box-shadow:0 6px 18px rgba(22,163,74,.3)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#result{display:none;text-align:center;margin-top:16px}
+#result.show{display:block}
+.score-big{font-size:2.8rem;font-weight:900;color:#2563eb;line-height:1.2}
+.score-detail{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.score-detail div{background:#f1f5f9;padding:9px 16px;border-radius:10px;font-weight:700;font-size:.9rem}
+.time-info{margin-top:14px;font-weight:700;color:#dc2626;font-size:1rem}
+.foot{text-align:center;color:#475569;font-size:.82rem;margin:22px 0 10px;font-weight:600;padding:0 8px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(200%);background:#0f172a;color:#fff;padding:13px 20px;border-radius:12px;font-weight:700;transition:.35s;z-index:99;max-width:90%;text-align:center;font-size:.92rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.warn{background:#dc2626}
+.notice{background:#fff7ed;border-left:5px solid #f59e0b;color:#92400e;padding:11px 15px;border-radius:8px;font-size:.88rem;font-weight:600;margin-top:14px;line-height:1.55}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 3px;font-size:.95em;position:relative;top:-1px}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 3px}
+.frac .den{padding:0 3px}
+.mixed{display:inline-flex;align-items:center;vertical-align:middle;margin:0 3px}
+.mixed .whole{font-size:1.1em;font-weight:700;margin-right:3px}
+.mixed .frac{font-size:.85em}
+.pow{display:inline-block;font-size:.75em;vertical-align:super;line-height:0;font-weight:700;margin-left:1px}
+.sub{font-size:.72em;vertical-align:sub;line-height:0;font-weight:inherit}
+.fill input{font-size:1.25rem;font-weight:700;text-align:center;letter-spacing:.5px;
+  background:#fff;border:2px solid #cbd5e1;color:#0f172a}
+.fill input:focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.chem-preview{margin-top:8px;font-size:1.15rem;font-weight:700;color:#1e40af;text-align:center;
+  min-height:1.6em;background:#eff6ff;border:1.5px dashed #93c5fd;border-radius:10px;padding:8px;
+  font-family:'Cambria Math','Times New Roman',serif}
+.chem-preview.empty{color:#94a3b8;font-weight:600;font-style:italic;font-size:.95rem}
+.chem-preview .err{color:#dc2626}
+.keypad{margin-top:10px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:10px}
+.keypad .kp-title{font-size:.82rem;font-weight:800;color:#475569;margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px}
+.kp-row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:6px}
+.kp-row.kp-row-4{grid-template-columns:repeat(6,1fr)}
+@media(max-width:520px){.kp-row{grid-template-columns:repeat(5,1fr)}}
+.kp-btn{padding:10px 4px;border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;
+  font-size:.95rem;font-weight:800;color:#1e293b;cursor:pointer;transition:.12s;
+  font-family:'Cambria Math','Times New Roman',serif;touch-action:manipulation;min-height:42px}
+.kp-btn:active{background:#dbeafe;border-color:#2563eb;transform:scale(.95)}
+.kp-btn.sub-btn{color:#1d4ed8;background:#eff6ff;border-color:#93c5fd}
+.kp-btn.action-btn{color:#fff;background:linear-gradient(135deg,#64748b,#475569);border:none}
+.kp-btn.action-btn:active{background:#334155}
+.kp-btn.del-btn{color:#fff;background:linear-gradient(135deg,#ef4444,#dc2626);border:none}
+.kp-hint{font-size:.78rem;color:#64748b;font-weight:600;margin-top:6px;line-height:1.5}
+.kp-hint b{color:#1d4ed8}
+.blur-overlay{position:fixed;inset:0;background:rgba(15,23,42,.96);color:#fff;display:none;align-items:center;justify-content:center;z-index:9998;font-size:1.2rem;font-weight:800;text-align:center;padding:24px;line-height:1.6;flex-direction:column}
+.blur-overlay.show{display:flex}
+.blur-overlay .big{font-size:3rem;margin-bottom:16px}
+.blur-overlay .sub{font-size:.78em;opacity:.85;margin-top:14px;font-weight:600}
+body.blurred .wrap{filter:blur(20px);pointer-events:none}
+.warn-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.warn-modal.show{display:flex}
+.warn-box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:24px;text-align:center;border-top:6px solid #dc2626;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.warn-box h2{color:#dc2626;font-size:1.2rem;margin-bottom:10px}
+.warn-box p{color:#334155;margin-bottom:10px;font-size:.95rem;line-height:1.55}
+.warn-box .count{display:inline-block;background:#fef3c7;color:#92400e;font-weight:900;padding:6px 14px;border-radius:20px;margin:8px 0;font-size:1rem}
+.warn-box button{margin-top:14px;background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;padding:14px;border-radius:10px;width:100%;font-weight:800;border:none;cursor:pointer;font-size:1rem}
+.start-overlay{position:fixed;inset:0;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px;text-align:center}
+.start-overlay .box{max-width:480px;width:100%}
+.start-overlay h1{font-size:1.3rem;margin-bottom:16px}
+.start-overlay ul{text-align:left;background:rgba(255,255,255,.08);padding:16px 20px;border-radius:12px;font-size:.92rem;line-height:1.8;margin-bottom:18px}
+.start-overlay li{margin-bottom:4px}
+.start-overlay button{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;padding:16px 24px;border:none;border-radius:12px;font-weight:800;font-size:1.05rem;cursor:pointer;width:100%}
+.start-overlay.hide{display:none}
+.review-section{margin-top:22px;text-align:left}
+.review-section h2{font-size:1.1rem;color:#1e40af;background:#eff6ff;border-left:5px solid #2563eb;padding:10px 14px;border-radius:8px;margin-bottom:14px}
+.review-item{padding:12px 14px;border:1.5px solid #e6ebf3;border-radius:12px;margin-bottom:10px;background:#fcfdff;font-size:.93rem;line-height:1.55}
+.review-item.correct{border-color:#86efac;background:#f0fdf4}
+.review-item.wrong{border-color:#fca5a5;background:#fef2f2}
+.review-q{font-weight:700;margin-bottom:6px;color:#1e293b}
+.review-line{margin-top:4px}
+.review-line .you{font-weight:700}
+.review-line .ok{color:#16a34a;font-weight:800}
+.review-line .no{color:#dc2626;font-weight:800}
+.review-badge{display:inline-block;font-size:.78rem;font-weight:900;padding:3px 10px;border-radius:20px;margin-left:6px}
+.review-badge.ok{background:#dcfce7;color:#166534}
+.review-badge.no{background:#fee2e2;color:#991b1b}
+.review-ans{background:#f1f5f9;padding:6px 10px;border-radius:8px;margin-top:6px;display:inline-block;font-weight:700}
+.review-sub{font-size:.82rem;color:#64748b;margin-top:4px}
+</style>
+</head>
+<body>
+
+<div class="start-overlay" id="startOverlay">
+  <div class="box">
+    <h1>📘 ÔN TẬP KHTN 7 - BÀI 3 &amp; BÀI 4</h1>
+    <ul>
+      <li>⏱️ Bài làm <b>một lần duy nhất, Lấy vở kiểm tra để ghi lại bài làm</b></li>
+      <li>🕐 Thời gian làm bài: <b>45 phút</b> (hết giờ tự động nộp)</li>
+      <li>🚫 <b>Không</b> được rời khỏi màn hình làm bài</li>
+      <li>👁️ Hệ thống <b>ghi nhận mọi lần chuyển app/tab</b></li>
+      <li>⚠️ Rời màn hình <b>3 lần</b> → <b>tự động nộp bài</b></li>
+      <li>⏳ Rời màn hình quá <b>30 giây</b> → <b>tự động nộp bài</b></li>
+      <li>📵 Chuyển sang app khác để tra Google/ChatGPT đều bị phát hiện</li>
+      <li>⌨️ Phần III có <b>bàn phím công thức hóa học</b> – bấm nút để chèn chỉ số dưới</li>
+      <li>✅ Sau khi nộp bài, <b>đáp án chi tiết</b> sẽ được hiển thị để kiểm tra</li>
+    </ul>
+    <button id="btnStart">✅ TÔI ĐÃ HIỂU – BẮT ĐẦU LÀM BÀI</button>
+  </div>
+</div>
+
+<div class="wrap" id="mainWrap">
+
+  <header>
+    <div class="date">📅 Ôn tập KHTN 7 - Bài 3 &amp; Bài 4</div>
+    <h1>📘 ÔN TẬP KHTN 7 - BÀI 3 &amp; BÀI 4</h1>
+  </header>
+
+  <div class="card info">
+    <div class="field">
+      <label class="lbl">Họ và tên học sinh</label>
+      <input type="text" id="sName" placeholder="Nhập họ và tên..." autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="lbl">Lớp</label>
+      <input type="text" id="sClass" placeholder="Ví dụ: 7A" autocomplete="off">
+    </div>
+    <div class="notice">⚠️ <b>Bắt buộc:</b> Không được thoát khỏi màn hình này. Hệ thống đang giám sát.</div>
+  </div>
+
+  <div class="status-bar">
+    <div class="item">⏳ Thời gian còn lại: <span class="val" id="timerInfo">45:00</span></div>
+    <div class="item">👁️ Rời màn hình: <span class="val ok" id="violationInfo">0 / 3</span></div>
+  </div>
+
+  <div class="card" id="part1">
+    <div class="part-title">
+      <span>PHẦN I. CHỌN ĐÁP ÁN ĐÚNG (12 câu)</span>
+      <span class="pt">3,0 điểm – 0,25đ/câu</span>
+    </div>
+    <div id="p1box"></div>
+  </div>
+
+  <div class="card" id="part2">
+    <div class="part-title">
+      <span>PHẦN II. CHỌN ĐÚNG – SAI (8 câu)</span>
+      <span class="pt">4,0 điểm – 0,5đ/câu</span>
+    </div>
+    <div id="p2box"></div>
+  </div>
+
+  <div class="card" id="part3">
+    <div class="part-title">
+      <span>PHẦN III. ĐIỀN ĐÁP ÁN VÀO Ô TRỐNG (6 câu)</span>
+      <span class="pt">3,0 điểm – 0,5đ/câu</span>
+    </div>
+    <div class="notice" style="background:#eff6ff;border-left-color:#2563eb;color:#1e40af;margin-bottom:14px">
+      💡 <b>Hướng dẫn nhập công thức hóa học:</b> Bấm vào ô nhập → dùng <b>bàn phím công thức</b> bên dưới để chèn chỉ số dưới (₂, ₃, ₄...) và ký hiệu. Ví dụ: gõ <b>C</b> rồi bấm <b>H</b> rồi bấm <b>₄</b> sẽ được <b>CH₄</b>. Hệ thống chấp nhận cả cách gõ số thường (CH4).
+    </div>
+    <div id="p3box"></div>
+  </div>
+
+  <div class="btns">
+    <button id="btnSubmit">✅ CHẤM BÀI VÀ GỬI KẾT QUẢ</button>
+    <button id="btnSend" disabled style="display:none">📤 GỬI LẠI KẾT QUẢ</button>
+  </div>
+
+  <div class="card" id="result">
+    <div>Kết quả của bạn</div>
+    <div class="score-big" id="scoreBig">0</div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="time-info" id="timeResult"></div>
+    <div class="review-section" id="reviewBox"></div>
+  </div>
+
+  <div class="foot">Đề cương ôn tập KHTN 7 – Kết nối tri thức với cuộc sống | Bài 3 &amp; Bài 4</div>
+</div>
+
+<div class="blur-overlay" id="blurOverlay">
+  <div class="big">🚫</div>
+  <div>BÀI LÀM ĐANG BỊ TẠM ẨN</div>
+  <div class="sub">Hệ thống phát hiện bạn vừa rời khỏi màn hình làm bài.<br>Hành vi này đã được ghi lại và báo cho giáo viên.<br>Hãy quay lại làm bài ngay!</div>
+</div>
+
+<div class="warn-modal" id="warnModal">
+  <div class="warn-box">
+    <h2>⚠️ CẢNH BÁO VI PHẠM</h2>
+    <p id="warnMsg">Bạn vừa rời khỏi màn hình làm bài.</p>
+    <div class="count" id="warnCount">Lần 1 / 3</div>
+    <p style="font-size:.85rem;color:#64748b">Vi phạm <b>lần thứ 3</b> hoặc rời màn hình quá <b>30 giây</b> sẽ bị <b>tự động nộp bài</b> ngay lập tức.</p>
+    <button id="warnBtn">ĐÃ HIỂU – QUAY LẠI BÀI LÀM</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== HÀM HIỂN THỊ ================== */
+function h(s){
+  if(!s) return "";
+  s = s.replace(/\{\((-?\d+)\s+(\d+)\/(\d+)\)\^(\d+)\}/g, (m,w,a,b,c)=>
+    `<span class="mixed"><span class="whole">${w}</span><span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span></span><span class="pow">${c}</span>`
+  );
+  s = s.replace(/\{\((-?\d+)\/(\d+)\)\^(\d+)\}/g, (m,a,b,c)=>
+    `<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span><span class="pow">${c}</span>`
+  );
+  s = s.replace(/\{(-?\d+)\^(\d+)\}/g, (m,a,b)=>
+    `${a}<span class="pow">${b}</span>`
+  );
+  s = s.replace(/\{(-?\d+)\s+(\d+)\/(\d+)\}/g, (m,w,a,b)=>
+    `<span class="mixed"><span class="whole">${w}</span><span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span></span>`
+  );
+  s = s.replace(/\{(-?\d+)\/(\d+)\}/g, (m,a,b)=>
+    `<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span>`
+  );
+  return s;
+}
+
+const SUB_MAP = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+const SUP_MAP = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+function subToNum(s){ return String(s).replace(/[₀-₉]/g, ch => SUB_MAP[ch] || ch); }
+function supToNum(s){ return String(s).replace(/[⁰-⁹]/g, ch => SUP_MAP[ch] || ch); }
+function flatFormula(s){
+  if(s === null || s === undefined) return "";
+  let t = String(s);
+  t = subToNum(t); t = supToNum(t);
+  t = t.replace(/\s+/g,"");
+  t = t.replace(/[–—−]/g,"-");
+  return t.toLowerCase();
+}
+
+/* ================== NGÂN HÀNG CÂU HỎI (TỪ FILE WORD 80 CÂU) ================== */
+const MCQ = [
+  {q:"Nguyên tố hóa học là tập hợp những nguyên tử cùng loại, có cùng",
+   a:"số proton trong hạt nhân.",
+   opts:["số neutron trong hạt nhân.","số proton trong hạt nhân.","khối lượng nguyên tử.","số lớp electron."]},
+  {q:"Nguyên tố hóa học nào sau đây chiếm tỉ lệ phần trăm về khối lượng lớn nhất trong vỏ Trái Đất?",
+   a:"Oxygen (O).",
+   opts:["Silicon (Si).","Aluminium (Al).","Oxygen (O).","Iron (Fe)."]},
+  {q:"Kí hiệu hóa học của nguyên tố Chlorine là",
+   a:"Cl.",
+   opts:["Cl.","CL.","Cr.","C."]},
+  {q:"Kí hiệu hóa học nào sau đây được viết sai quy tắc?",
+   a:"MG.",
+   opts:["Na.","Ca.","MG.","Fe."]},
+  {q:"Tên gọi theo danh pháp quốc tế IUPAC của nguyên tố có kí hiệu hóa học K là",
+   a:"Potassium.",
+   opts:["Kali.","Potassium.","Calcium.","Phosphorus."]},
+  {q:"Cho các nguyên tử sau: X (6p, 6n), Y (7p, 7n), Z (6p, 7n), T (8p, 8n). Các nguyên tử thuộc cùng một nguyên tố hóa học là",
+   a:"X và Z.",
+   opts:["X và Y.","X và Z.","Y và T.","Z và T."]},
+  {q:"Nguyên tố hóa học nào đóng vai trò quan trọng nhất đối với sự phát triển của xương và răng trong cơ thể người?",
+   a:"Calcium (Ca).",
+   opts:["Iron (Fe).","Iodine (I).","Calcium (Ca).","Sodium (Na)."]},
+  {q:"Trong tự nhiên, có khoảng bao nhiêu nguyên tố hóa học đã được tìm thấy?",
+   a:"98.",
+   opts:["98.","118.","88.","108."]},
+  {q:"Nguyên tố hóa học nào sau đây có kí hiệu hóa học được lấy từ tên tiếng Latinh là Natrium?",
+   a:"Sodium.",
+   opts:["Nitrogen.","Neon.","Sodium.","Nickel."]},
+  {q:"Khối lượng nguyên tử của nguyên tố Carbon (C) bằng",
+   a:"12 amu.",
+   opts:["12 amu.","14 amu.","16 amu.","1 amu."]},
+  {q:"Thiếu nguyên tố vi lượng nào sau đây sẽ gây ra bệnh bướu cổ ở người?",
+   a:"Iodine (I).",
+   opts:["Zinc (Zn).","Iodine (I).","Copper (Cu).","Magnesium (Mg)."]},
+  {q:"Phát biểu nào sau đây là đúng khi nói về kí hiệu hóa học?",
+   a:"Chữ cái đầu tiên của kí hiệu hóa học viết in hoa, chữ cái thứ hai (nếu có) viết thường.",
+   opts:["Mọi kí hiệu hóa học đều chỉ gồm một chữ cái in hoa.","Nếu kí hiệu hóa học gồm hai chữ cái thì cả hai chữ đều viết in hoa.","Chữ cái đầu tiên của kí hiệu hóa học viết in hoa, chữ cái thứ hai (nếu có) viết thường.","Kí hiệu hóa học luôn trùng với chữ cái đầu tiên trong tên tiếng Việt của nguyên tố."]},
+  {q:"Cho nguyên tử nguyên tố R có tổng số hạt cơ bản là 34, trong đó số hạt mang điện nhiều hơn số hạt không mang điện là 10. Kí hiệu hóa học của nguyên tố R là",
+   a:"Na.",
+   opts:["Na.","Mg.","Al.","Si."]},
+  {q:"Nguyên tố hóa học phổ biến nhất trong vũ trụ là",
+   a:"Hydrogen (H).",
+   opts:["Helium (He).","Hydrogen (H).","Oxygen (O).","Nitrogen (N)."]},
+  {q:"Dãy các kí hiệu hóa học nào sau đây lần lượt biểu diễn các nguyên tố: Aluminium, Copper, Silver, Gold?",
+   a:"Al, Cu, Ag, Au.",
+   opts:["Al, Cu, Ag, Au.","Al, Co, Si, Au.","Am, Cu, Ag, Gd.","Al, Cu, Au, Ag."]},
+  {q:"Trong hạt nhân nguyên tử của nguyên tố Sulfur (S) có 16 proton và 16 neutron. Số electron có trong lớp vỏ của nguyên tử S là",
+   a:"16.",
+   opts:["32.","16.","8.","6."]},
+  {q:"Ba nguyên tử A, B, C có số hạt lần lượt là: A (8p, 8n, 8e); B (8p, 9n, 8e); C (9p, 10n, 9e). Nhận xét nào sau đây đúng?",
+   a:"A và B thuộc cùng một nguyên tố hóa học.",
+   opts:["A và B thuộc cùng một nguyên tố hóa học.","B và C thuộc cùng một nguyên tố hóa học.","Cả ba nguyên tử đều thuộc cùng một nguyên tố hóa học.","A, B, C thuộc ba nguyên tố hóa học khác nhau."]},
+  {q:"Nguyên tố nào sau đây chiếm khoảng 65% khối lượng cơ thể người?",
+   a:"Oxygen (O).",
+   opts:["Carbon (C).","Hydrogen (H).","Oxygen (O).","Nitrogen (N)."]},
+  {q:"Kí hiệu hóa học P biểu diễn cho nguyên tố nào sau đây?",
+   a:"Phosphorus.",
+   opts:["Potassium.","Phosphorus.","Platinum.","Lead."]},
+  {q:"Nguyên tử của nguyên tố X có điện tích hạt nhân là +13. Khối lượng nguyên tử của X xấp xỉ 27 amu. Số hạt neutron trong hạt nhân nguyên tử X là",
+   a:"14.",
+   opts:["13.","27.","14.","40."]},
+  {q:"Nguyên tử của nguyên tố X có khối lượng nặng gấp 2 lần nguyên tử của nguyên tố Oxygen (O). Kí hiệu hóa học của nguyên tố X là",
+   a:"S.",
+   opts:["S.","Mg.","Ca.","Cu."]},
+  {q:"Cho các phát biểu sau về nguyên tố hóa học: (1) Các nguyên tử thuộc cùng một nguyên tố hóa học có tính chất hóa học giống nhau; (2) Số proton là số đặc trưng của một nguyên tố hóa học; (3) Hai nguyên tử có cùng số neutron nhưng khác số proton vẫn thuộc cùng một nguyên tố hóa học; (4) Trong cơ thể người, Calcium là nguyên tố chiếm tỉ lệ khối lượng lớn nhất. Số phát biểu đúng là",
+   a:"2.",
+   opts:["1.","2.","3.","4."]},
+  {q:"Nguyên tố nào sau đây có tên gọi theo danh pháp quốc tế IUPAC trùng với tên gọi tiếng Việt trước đây?",
+   a:"Hydrogen.",
+   opts:["Copper.","Iron.","Zinc.","Hydrogen."]},
+  {q:"Nguyên tử của nguyên tố Y có tổng số hạt cơ bản là 52, trong đó số hạt không mang điện nhiều hơn số hạt mang điện âm là 1. Khối lượng nguyên tử của Y xấp xỉ bằng",
+   a:"35 amu.",
+   opts:["35 amu.","35,5 amu.","37 amu.","39 amu."]},
+  {q:"Trong các kí hiệu hóa học sau: H, He, Li, Be, B, C, N, O, F, Ne, có bao nhiêu nguyên tố mà tên gọi tiếng Anh bắt đầu bằng chữ cái H?",
+   a:"2.",
+   opts:["1.","2.","3.","4."]},
+  {q:"Nguyên tố hóa học nào sau đây là thành phần chính tạo nên hemoglobin (huyết sắc tố) trong hồng cầu, giúp vận chuyển oxygen đi nuôi cơ thể?",
+   a:"Iron (Fe).",
+   opts:["Calcium (Ca).","Iron (Fe).","Potassium (K).","Magnesium (Mg)."]},
+  {q:"Một mẫu vật chất chỉ chứa các nguyên tử có cùng số proton bằng 29. Mẫu vật chất đó được tạo nên từ nguyên tố hóa học nào sau đây?",
+   a:"Copper (Cu).",
+   opts:["Zinc (Zn).","Copper (Cu).","Iron (Fe).","Silver (Ag)."]},
+  {q:"Cặp nguyên tố nào sau đây có kí hiệu hóa học đều gồm 2 chữ cái và bắt đầu bằng chữ C?",
+   a:"Chromium và Cobalt.",
+   opts:["Carbon và Calcium.","Chlorine và Copper.","Chromium và Cobalt.","Caesium và Carbon."]},
+  {q:"Nguyên tử của nguyên tố A có điện tích hạt nhân là +19. Nguyên tử của nguyên tố B có số electron ở lớp vỏ là 19. Kết luận nào sau đây là đúng?",
+   a:"A và B đều thuộc nguyên tố Potassium (K).",
+   opts:["A và B thuộc hai nguyên tố hóa học khác nhau.","A và B đều thuộc nguyên tố Potassium (K).","A là Potassium (K), B là Fluorine (F).","Chưa đủ dữ kiện để kết luận A và B có cùng một nguyên tố hay không."]},
+  {q:"Cho biết nguyên tử khối của C = 12 amu, H = 1 amu, O = 16 amu. Một nguyên tử Oxygen nặng gấp bao nhiêu lần một nguyên tử Hydrogen?",
+   a:"16 lần.",
+   opts:["12 lần.","14 lần.","16 lần.","8 lần."]},
+  {q:"Nguyên tố Phosphorus (P) đóng vai trò thiết yếu trong việc hình thành tế bào thần kinh, xương và quá trình chuyển hóa năng lượng của cơ thể. Hạt nhân nguyên tử P có 15 proton và 16 neutron. Khối lượng nguyên tử của P xấp xỉ là",
+   a:"31 amu.",
+   opts:["15 amu.","16 amu.","31 amu.","46 amu."]},
+  {q:"Tên gọi quốc tế của nguyên tố có kí hiệu hóa học Ag là",
+   a:"Silver.",
+   opts:["Argon.","Silver.","Gold.","Aluminium."]},
+  {q:"Tổng số hạt proton, neutron, electron trong nguyên tử của một nguyên tố X là 40. Biết số hạt mang điện nhiều hơn số hạt không mang điện là 12. Kí hiệu hóa học của X là",
+   a:"Al.",
+   opts:["Mg.","Al.","Si.","P."]},
+  {q:"Để cây trồng phát triển xanh tốt, tăng khả năng quang hợp, người nông dân thường bón phân đạm, lân, kali. Ba nguyên tố dinh dưỡng đa lượng tương ứng trong các loại phân bón trên là",
+   a:"N, P, K.",
+   opts:["N, P, K.","Na, P, K.","N, S, Ca.","C, H, O."]},
+  {q:"Nguyên tố nào sau đây có kí hiệu hóa học không xuất phát từ tên tiếng Latinh của nó?",
+   a:"Aluminium (Al).",
+   opts:["Potassium (K).","Sodium (Na).","Iron (Fe).","Aluminium (Al)."]},
+  {q:"Cho 3 nguyên tử: X1 (17p, 18n), X2 (17p, 20n), X3 (18p, 22n). Nhận định nào sau đây sai?",
+   a:"X1 và X2 có khối lượng nguyên tử bằng nhau.",
+   opts:["X1 và X2 thuộc cùng một nguyên tố Chlorine (Cl).","X3 thuộc nguyên tố Argon (Ar).","X1 và X2 có khối lượng nguyên tử bằng nhau.","Số electron của X1 bằng số electron của X2."]},
+  {q:"Nguyên tố Silicon (Si) được ứng dụng rộng rãi trong sản xuất chip điện tử và pin mặt trời. Trong tự nhiên, Si đứng thứ mấy về độ phổ biến (theo phần trăm khối lượng) trong vỏ Trái Đất?",
+   a:"Thứ hai.",
+   opts:["Thứ nhất.","Thứ hai.","Thứ ba.","Thứ tư."]},
+  {q:"Một nguyên tử M có khối lượng bằng 2,5 lần khối lượng nguyên tử Oxygen (O = 16 amu). Nguyên tố M là",
+   a:"Cả A và B đều đúng.",
+   opts:["Calcium (Ca).","Argon (Ar).","Neon (Ne).","Cả A và B đều đúng."]},
+  {q:"Kí hiệu hóa học của nguyên tố Lead (chì) là",
+   a:"Pb.",
+   opts:["Le.","Ld.","Pb.","Pd."]},
+  {q:"Nguyên tử của nguyên tố Z có số hạt không mang điện bằng 1,25 lần số hạt mang điện dương. Biết tổng số hạt trong nguyên tử Z là 52. Nguyên tố Z là",
+   a:"Sulfur (S).",
+   opts:["Chlorine (Cl).","Sulfur (S).","Argon (Ar).","Potassium (K)."]},
+
+  /* ===== BÀI 4: CÂU 41–80 ===== */
+  {q:"Trong bảng tuần hoàn các nguyên tố hóa học, các nguyên tố được sắp xếp theo chiều tăng dần của",
+   a:"điện tích hạt nhân nguyên tử.",
+   opts:["khối lượng nguyên tử.","điện tích hạt nhân nguyên tử.","số hạt neutron.","bán kính nguyên tử."]},
+  {q:"Số thứ tự của ô nguyên tố trong bảng tuần hoàn bằng",
+   a:"số hiệu nguyên tử (số proton).",
+   opts:["số lớp electron của nguyên tử.","số electron lớp ngoài cùng.","số hiệu nguyên tử (số proton).","số hạt neutron trong hạt nhân."]},
+  {q:"Bảng tuần hoàn các nguyên tố hóa học hiện nay gồm có bao nhiêu chu kì?",
+   a:"7.",
+   opts:["7.","8.","18.","16."]},
+  {q:"Trong bảng tuần hoàn, chu kì là dãy các nguyên tố mà nguyên tử của chúng có cùng",
+   a:"số lớp electron.",
+   opts:["số electron lớp ngoài cùng.","số lớp electron.","số hạt proton.","tính chất hóa học."]},
+  {q:"Các chu kì nhỏ trong bảng tuần hoàn gồm các chu kì nào?",
+   a:"Chu kì 1, 2, 3.",
+   opts:["Chu kì 1, 2, 3.","Chu kì 1, 2, 3, 4.","Chu kì 4, 5, 6, 7.","Chu kì 2, 3, 4."]},
+  {q:"Nhóm nguyên tố trong bảng tuần hoàn là tập hợp các nguyên tố có tính chất hóa học tương tự nhau và được xếp thành cột dọc theo chiều tăng dần của",
+   a:"điện tích hạt nhân.",
+   opts:["số lớp electron.","điện tích hạt nhân.","số electron lớp ngoài cùng.","khối lượng riêng."]},
+  {q:"Nguyên tử của nguyên tố X có 3 lớp electron và có 5 electron ở lớp ngoài cùng. Vị trí của X trong bảng tuần hoàn là",
+   a:"chu kì 3, nhóm VA.",
+   opts:["chu kì 5, nhóm IIIA.","chu kì 3, nhóm VA.","chu kì 3, nhóm IIIA.","chu kì 5, nhóm VA."]},
+  {q:"Hơn 80% các nguyên tố hóa học trong bảng tuần hoàn là",
+   a:"kim loại.",
+   opts:["phi kim.","khí hiếm.","kim loại.","á kim."]},
+  {q:"Dãy các nguyên tố nào sau đây đều là kim loại?",
+   a:"Na, Mg, Al, Fe.",
+   opts:["Na, Mg, Al, Fe.","C, N, O, F.","He, Ne, Ar, Kr.","Na, Cl, S, P."]},
+  {q:"Ở điều kiện thường (20oC), kim loại duy nhất tồn tại ở thể lỏng là",
+   a:"Mercury (Hg).",
+   opts:["Bromine (Br).","Mercury (Hg).","Gallium (Ga).","Caesium (Cs)."]},
+  {q:"Nhóm nguyên tố nào sau đây gồm các khí trơ, hầu như không tham gia phản ứng hóa học ở điều kiện thường?",
+   a:"Nhóm VIIIA.",
+   opts:["Nhóm IA.","Nhóm IIA.","Nhóm VIIA.","Nhóm VIIIA."]},
+  {q:"Nguyên tố Potassium (K) có số hiệu nguyên tử là 19. Vị trí của K trong bảng tuần hoàn là",
+   a:"ô số 19, chu kì 4, nhóm IA.",
+   opts:["ô số 19, chu kì 3, nhóm IA.","ô số 19, chu kì 4, nhóm IA.","ô số 19, chu kì 4, nhóm IIA.","ô số 19, chu kì 3, nhóm VIIA."]},
+  {q:"Phi kim duy nhất tồn tại ở thể lỏng ở điều kiện thường là",
+   a:"Bromine (Br).",
+   opts:["Iodine (I).","Chlorine (Cl).","Bromine (Br).","Fluorine (F)."]},
+  {q:"Các nguyên tố phi kim trong bảng tuần hoàn thường tập trung chủ yếu ở",
+   a:"phía trên bên phải bảng tuần hoàn.",
+   opts:["phía dưới bên trái bảng tuần hoàn.","phía trên bên phải bảng tuần hoàn.","ở giữa bảng tuần hoàn.","ở cuối bảng tuần hoàn (nhóm VIIIA)."]},
+  {q:"Cho nguyên tố Y thuộc chu kì 2, nhóm VIA. Số proton trong hạt nhân nguyên tử của Y là",
+   a:"8.",
+   opts:["6.","8.","16.","14."]},
+  {q:"Kí hiệu hóa học của các nguyên tố khí hiếm thuộc 3 chu kì đầu tiên là",
+   a:"He, Ne, Ar.",
+   opts:["H, He, Ne.","He, Ne, Ar.","Ne, Ar, Kr.","F, Cl, Br."]},
+  {q:"Nguyên tố Aluminium (Al) nằm ở ô số 13, chu kì 3, nhóm IIIA. Phát biểu nào sau đây sai khi nói về Al?",
+   a:"Al là một nguyên tố phi kim điển hình.",
+   opts:["Nguyên tử Al có 13 proton và 13 electron.","Nguyên tử Al có 3 lớp electron.","Lớp ngoài cùng của nguyên tử Al có 3 electron.","Al là một nguyên tố phi kim điển hình."]},
+  {q:"Cho các nguyên tố: Li (Z = 3), Na (Z = 11), K (Z = 19), Mg (Z = 12). Các nguyên tố thuộc cùng một nhóm trong bảng tuần hoàn là",
+   a:"Li, Na, K.",
+   opts:["Li, Na, Mg.","Na, Mg, K.","Li, Na, K.","Li, K, Mg."]},
+  {q:"Số lượng nguyên tố có trong chu kì 1 và chu kì 2 lần lượt là",
+   a:"2 và 8.",
+   opts:["2 và 8.","8 và 8.","2 và 18.","8 và 18."]},
+  {q:"Nguyên tố M có tổng số electron trên các lớp là 17. Vị trí của M trong bảng tuần hoàn là",
+   a:"ô số 17, chu kì 3, nhóm VIIA.",
+   opts:["ô số 17, chu kì 3, nhóm VA.","ô số 17, chu kì 3, nhóm VIIA.","ô số 17, chu kì 2, nhóm VIIA.","ô số 17, chu kì 4, nhóm IA."]},
+  {q:"Nguyên tắc sắp xếp các nguyên tố trong bảng tuần hoàn hiện đại dựa trên cơ sở nào sau đây?",
+   a:"Các nguyên tố có cùng số electron lớp ngoài cùng (đối với nhóm A) được xếp thành một cột.",
+   opts:["Sắp xếp theo chiều tăng dần khối lượng nguyên tử.","Các nguyên tố có cùng số lớp electron được xếp thành một cột.","Các nguyên tố có cùng số electron lớp ngoài cùng (đối với nhóm A) được xếp thành một cột.","Sắp xếp ngẫu nhiên theo thứ tự phát minh ra các nguyên tố."]},
+  {q:"Cho nguyên tố X có số hiệu nguyên tử là 15. Vị trí của X trong bảng tuần hoàn là",
+   a:"chu kì 3, nhóm VA.",
+   opts:["chu kì 3, nhóm IIIA.","chu kì 3, nhóm VA.","chu kì 5, nhóm IIIA.","chu kì 2, nhóm VA."]},
+  {q:"Nguyên tố Y nằm ở chu kì 4, nhóm IIA trong bảng tuần hoàn. Số hạt proton trong hạt nhân nguyên tử của Y là",
+   a:"20.",
+   opts:["12.","18.","20.","22."]},
+  {q:"Trong bảng tuần hoàn, nhóm IA (trừ Hydrogen) được gọi là nhóm",
+   a:"kim loại kiềm.",
+   opts:["kim loại kiềm.","kim loại kiềm thổ.","halogen.","khí hiếm."]},
+  {q:"Nhóm nguyên tố nào sau đây gồm các phi kim hoạt động hóa học mạnh nhất, điển hình như Fluorine (F), Chlorine (Cl), Bromine (Br), Iodine (I)?",
+   a:"Nhóm VIIA.",
+   opts:["Nhóm IA.","Nhóm VIA.","Nhóm VIIA.","Nhóm VIIIA."]},
+  {q:"Nguyên tử của nguyên tố R có lớp electron ngoài cùng là lớp thứ 3 và có 6 electron ở lớp này. Phát biểu nào sau đây sai khi nói về R?",
+   a:"R là một kim loại hoạt động mạnh.",
+   opts:["R là nguyên tố Sulfur (S).","R thuộc chu kì 3, nhóm VIA.","R là một kim loại hoạt động mạnh.","Hạt nhân nguyên tử R có 16 proton."]},
+  {q:"Bảng tuần hoàn hiện nay gồm có bao nhiêu cột?",
+   a:"18 cột.",
+   opts:["7 cột.","8 cột.","16 cột.","18 cột."]},
+  {q:"Hai nguyên tố A và B đứng kế tiếp nhau trong cùng một chu kì của bảng tuần hoàn và có tổng số proton là 25. Hai nguyên tố A và B lần lượt là",
+   a:"Mg (Z = 12) và Al (Z = 13).",
+   opts:["Mg (Z = 12) và Al (Z = 13).","Na (Z = 11) và Si (Z = 14).","C (Z = 6) và K (Z = 19).","Al (Z = 13) và Mg (Z = 12)."]},
+  {q:"Đặc điểm chung về cấu tạo nguyên tử của các nguyên tố khí hiếm (He, Ne, Ar, ...) là",
+   a:"lớp electron ngoài cùng đã bão hòa (2 electron đối với He và 8 electron đối với các khí hiếm còn lại).",
+   opts:["đều có 8 electron ở lớp ngoài cùng.","lớp electron ngoài cùng đã bão hòa (2 electron đối với He và 8 electron đối với các khí hiếm còn lại).","đều có 2 lớp electron.","đều có số neutron bằng số proton."]},
+  {q:"Cho các nguyên tố: C (Z = 6), N (Z = 7), O (Z = 8), F (Z = 9). Nhận xét nào sau đây đúng?",
+   a:"Các nguyên tố này đều thuộc chu kì 2 trong bảng tuần hoàn.",
+   opts:["Các nguyên tố này thuộc cùng một nhóm trong bảng tuần hoàn.","Các nguyên tố này đều thuộc chu kì 2 trong bảng tuần hoàn.","Tất cả các nguyên tố này đều là kim loại.","Số lớp electron của chúng tăng dần từ C đến F."]},
+  {q:"Nguyên tố X thuộc chu kì 3, nhóm IA. Nguyên tố Y thuộc chu kì 3, nhóm VIIA. Phát biểu nào sau đây đúng?",
+   a:"X là Sodium (Na), Y là Chlorine (Cl).",
+   opts:["X là phi kim, Y là kim loại.","X là Sodium (Na), Y là Chlorine (Cl).","X và Y có cùng số electron lớp ngoài cùng.","X và Y thuộc cùng một cột trong bảng tuần hoàn."]},
+  {q:"Cho ô nguyên tố Iron (Fe) trong bảng tuần hoàn có các thông tin: số hiệu nguyên tử là 26, kí hiệu Fe, tên nguyên tố Iron, khối lượng nguyên tử là 55,85. Thông tin nào sau đây không thể biết trực tiếp từ ô nguyên tố trên?",
+   a:"Số hạt neutron trong hạt nhân của nguyên tử Iron phổ biến nhất.",
+   opts:["Số hiệu nguyên tử của Iron là 26.","Khối lượng nguyên tử trung bình của Iron là 55,85 amu.","Số hạt neutron trong hạt nhân của nguyên tử Iron phổ biến nhất.","Số electron có trong lớp vỏ nguyên tử Iron là 26."]},
+  {q:"Nhóm B trong bảng tuần hoàn gồm toàn các nguyên tố thuộc loại nào?",
+   a:"Kim loại.",
+   opts:["Kim loại.","Phi kim.","Khí hiếm.","Á kim."]},
+  {q:"Nguyên tố M có tổng số hạt mang điện trong nguyên tử là 24. Vị trí của M trong bảng tuần hoàn là",
+   a:"ô số 12, chu kì 3, nhóm IIA.",
+   opts:["ô số 24, chu kì 4, nhóm VIB.","ô số 12, chu kì 3, nhóm IIA.","ô số 12, chu kì 2, nhóm IIIA.","ô số 6, chu kì 2, nhóm IVA."]},
+  {q:"Trong các chu kì sau, chu kì nào được gọi là chu kì lớn?",
+   a:"Chu kì 4.",
+   opts:["Chu kì 1.","Chu kì 2.","Chu kì 3.","Chu kì 4."]},
+  {q:"Nguyên tử của nguyên tố X có 2 lớp electron, trong đó lớp thứ hai có 4 electron. Nguyên tố X là",
+   a:"Carbon (C).",
+   opts:["Boron (B).","Carbon (C).","Silicon (Si).","Nitrogen (N)."]},
+  {q:"Hai nguyên tố X và Y thuộc cùng một nhóm A và ở hai chu kì liên tiếp nhau trong bảng tuần hoàn. Biết ZX + ZY = 32 (ZX < ZY). Hai nguyên tố X và Y lần lượt là",
+   a:"Mg (Z = 12) và Ca (Z = 20).",
+   opts:["N (Z = 7) và P (Z = 15).","O (Z = 8) và S (Z = 16).","Mg (Z = 12) và Ca (Z = 20).","B (Z = 5) và Al (Z = 13)."]},
+  {q:"Nguyên tố nào sau đây nằm ở ô số 20 trong bảng tuần hoàn và có vai trò cấu tạo nên xương và răng?",
+   a:"Calcium (Ca).",
+   opts:["Potassium (K).","Calcium (Ca).","Scandium (Sc).","Argon (Ar)."]},
+  {q:"Trong bảng tuần hoàn, các nguyên tố họ Lanthanide và Actinide được xếp thành hai hàng riêng ở cuối bảng thuộc chu kì nào?",
+   a:"Chu kì 6 và chu kì 7.",
+   opts:["Chu kì 5 và chu kì 6.","Chu kì 6 và chu kì 7.","Chu kì 4 và chu kì 5.","Chu kì 7 và chu kì 8."]},
+  {q:"Cho các nguyên tố: Be (Z = 4), Mg (Z = 12), Ca (Z = 20). Điểm giống nhau về cấu tạo nguyên tử của các nguyên tố này là",
+   a:"đều có 2 electron ở lớp ngoài cùng.",
+   opts:["đều có 2 lớp electron.","đều có 2 electron ở lớp ngoài cùng.","đều có số neutron bằng số proton.","đều thuộc chu kì 2."]}
+];
+
+const TF = [
+  {q:"Nguyên tố hóa học là tập hợp những nguyên tử cùng loại, có cùng số neutron trong hạt nhân.", a:false},
+  {q:"Oxygen (O) là nguyên tố chiếm tỉ lệ phần trăm về khối lượng lớn nhất trong vỏ Trái Đất.", a:true},
+  {q:"Kí hiệu hóa học của nguyên tố Chlorine là Cl.", a:true},
+  {q:"Kí hiệu hóa học MG là cách viết đúng quy tắc cho nguyên tố Magnesium.", a:false},
+  {q:"Tên gọi theo danh pháp quốc tế IUPAC của nguyên tố có kí hiệu hóa học K là Potassium.", a:true},
+  {q:"Các nguyên tử X (6p, 6n) và Z (6p, 7n) thuộc cùng một nguyên tố hóa học.", a:true},
+  {q:"Calcium (Ca) đóng vai trò quan trọng nhất đối với sự phát triển của xương và răng trong cơ thể người.", a:true},
+  {q:"Trong tự nhiên, có khoảng 118 nguyên tố hóa học đã được tìm thấy.", a:false},
+  {q:"Kí hiệu hóa học của nguyên tố Sodium được lấy từ tên tiếng Latinh là Natrium.", a:true},
+  {q:"Khối lượng nguyên tử của nguyên tố Carbon (C) bằng 14 amu.", a:false},
+  {q:"Thiếu Iodine (I) sẽ gây ra bệnh bướu cổ ở người.", a:true},
+  {q:"Trong kí hiệu hóa học gồm hai chữ cái, cả hai chữ đều phải viết in hoa.", a:false},
+  {q:"Nguyên tố hóa học phổ biến nhất trong vũ trụ là Hydrogen (H).", a:true},
+  {q:"Trong hạt nhân nguyên tử Sulfur (S) có 16 proton và 16 neutron, số electron trong lớp vỏ nguyên tử S là 32.", a:false},
+  {q:"Nguyên tử A (8p, 8n, 8e) và B (8p, 9n, 8e) thuộc cùng một nguyên tố hóa học.", a:true},
+  {q:"Oxygen (O) chiếm khoảng 65% khối lượng cơ thể người.", a:true},
+  {q:"Kí hiệu hóa học P biểu diễn cho nguyên tố Potassium.", a:false},
+  {q:"Nguyên tử của nguyên tố X có điện tích hạt nhân là +13 và khối lượng nguyên tử xấp xỉ 27 amu, số hạt neutron trong hạt nhân là 14.", a:true},
+  {q:"Nguyên tử của nguyên tố X có khối lượng nặng gấp 2 lần nguyên tử Oxygen (O); nguyên tố X là Sulfur (S).", a:true},
+  {q:"Trong cơ thể người, Calcium là nguyên tố chiếm tỉ lệ khối lượng lớn nhất.", a:false},
+  {q:"Nguyên tố Iron (Fe) là thành phần chính tạo nên hemoglobin trong hồng cầu, giúp vận chuyển oxygen đi nuôi cơ thể.", a:true},
+  {q:"Một mẫu vật chất chỉ chứa các nguyên tử có cùng số proton bằng 29; mẫu đó được tạo nên từ nguyên tố Copper (Cu).", a:true},
+  {q:"Trong bảng tuần hoàn các nguyên tố hóa học, các nguyên tố được sắp xếp theo chiều tăng dần của khối lượng nguyên tử.", a:false},
+  {q:"Số thứ tự của ô nguyên tố trong bảng tuần hoàn bằng số hiệu nguyên tử (số proton).", a:true},
+  {q:"Bảng tuần hoàn các nguyên tố hóa học hiện nay gồm có 7 chu kì.", a:true},
+  {q:"Trong bảng tuần hoàn, chu kì là dãy các nguyên tố mà nguyên tử của chúng có cùng số electron lớp ngoài cùng.", a:false},
+  {q:"Các chu kì nhỏ trong bảng tuần hoàn gồm các chu kì 1, 2, 3.", a:true},
+  {q:"Nguyên tử của nguyên tố X có 3 lớp electron và có 5 electron ở lớp ngoài cùng; vị trí của X là chu kì 3, nhóm VA.", a:true},
+  {q:"Hơn 80% các nguyên tố hóa học trong bảng tuần hoàn là phi kim.", a:false},
+  {q:"Ở điều kiện thường (20oC), kim loại duy nhất tồn tại ở thể lỏng là Mercury (Hg).", a:true},
+  {q:"Nhóm VIIIA gồm các khí trơ, hầu như không tham gia phản ứng hóa học ở điều kiện thường.", a:true},
+  {q:"Nguyên tố Potassium (K) có số hiệu nguyên tử là 19; vị trí của K trong bảng tuần hoàn là ô số 19, chu kì 4, nhóm IA.", a:true},
+  {q:"Phi kim duy nhất tồn tại ở thể lỏng ở điều kiện thường là Bromine (Br).", a:true},
+  {q:"Các nguyên tố phi kim trong bảng tuần hoàn thường tập trung chủ yếu ở phía dưới bên trái bảng tuần hoàn.", a:false},
+  {q:"Nguyên tố Y thuộc chu kì 2, nhóm VIA; số proton trong hạt nhân nguyên tử của Y là 8.", a:true},
+  {q:"Kí hiệu hóa học của các nguyên tố khí hiếm thuộc 3 chu kì đầu tiên là He, Ne, Ar.", a:true},
+  {q:"Aluminium (Al) nằm ở ô số 13, chu kì 3, nhóm IIIA; Al là một nguyên tố phi kim điển hình.", a:false},
+  {q:"Các nguyên tố Li (Z = 3), Na (Z = 11), K (Z = 19) thuộc cùng một nhóm trong bảng tuần hoàn.", a:true},
+  {q:"Số lượng nguyên tố có trong chu kì 1 và chu kì 2 lần lượt là 2 và 8.", a:true},
+  {q:"Nguyên tố M có tổng số electron trên các lớp là 17; vị trí của M là ô số 17, chu kì 3, nhóm VIIA.", a:true},
+  {q:"Trong bảng tuần hoàn, nhóm IA (trừ Hydrogen) được gọi là nhóm kim loại kiềm thổ.", a:false},
+  {q:"Nhóm VIIA gồm các phi kim hoạt động hóa học mạnh nhất, điển hình như F, Cl, Br, I.", a:true},
+  {q:"Bảng tuần hoàn hiện nay gồm có 18 cột.", a:true},
+  {q:"Hai nguyên tố A và B đứng kế tiếp nhau trong cùng một chu kì và có tổng số proton là 25; A, B lần lượt là Mg (Z = 12) và Al (Z = 13).", a:true},
+  {q:"Các nguyên tố C (Z = 6), N (Z = 7), O (Z = 8), F (Z = 9) đều thuộc chu kì 2 trong bảng tuần hoàn.", a:true},
+  {q:"Nguyên tố X thuộc chu kì 3, nhóm IA và nguyên tố Y thuộc chu kì 3, nhóm VIIA; X là Sodium (Na), Y là Chlorine (Cl).", a:true},
+  {q:"Nhóm B trong bảng tuần hoàn gồm toàn các nguyên tố phi kim.", a:false},
+  {q:"Nguyên tử của nguyên tố X có 2 lớp electron, trong đó lớp thứ hai có 4 electron; nguyên tố X là Carbon (C).", a:true},
+  {q:"Nguyên tố Calcium (Ca) nằm ở ô số 20 trong bảng tuần hoàn và có vai trò cấu tạo nên xương và răng.", a:true},
+  {q:"Các nguyên tố họ Lanthanide và Actinide được xếp thành hai hàng riêng ở cuối bảng thuộc chu kì 6 và chu kì 7.", a:true},
+  {q:"Các nguyên tố Be (Z = 4), Mg (Z = 12), Ca (Z = 20) đều có 2 electron ở lớp ngoài cùng.", a:true}
+];
+
+const FILL = [
+  {q:"Nguyên tố hóa học là tập hợp những nguyên tử cùng loại, có cùng số ______ trong hạt nhân.", a:"proton", hint:"Gợi ý: điền một từ"},
+  {q:"Kí hiệu hóa học của nguyên tố Chlorine là ______.", a:"Cl", hint:"Gợi ý: viết kí hiệu hóa học"},
+  {q:"Tên gọi theo danh pháp quốc tế IUPAC của nguyên tố có kí hiệu hóa học K là ______.", a:"Potassium", hint:"Gợi ý: tên tiếng Anh"},
+  {q:"Số thứ tự của ô nguyên tố trong bảng tuần hoàn bằng số hiệu nguyên tử, tức là số ______.", a:"proton", hint:"Gợi ý: điền một từ"},
+  {q:"Bảng tuần hoàn các nguyên tố hóa học hiện nay gồm có ______ chu kì.", a:"7", hint:"Gợi ý: điền số"},
+  {q:"Nguyên tố có kí hiệu hóa học Ag có tên gọi quốc tế là ______.", a:"Silver", hint:"Gợi ý: tên tiếng Anh"},
+  {q:"Kim loại duy nhất tồn tại ở thể lỏng ở điều kiện thường (20oC) là ______ (viết kí hiệu hóa học).", a:"Hg", hint:"Gợi ý: kí hiệu hóa học"},
+  {q:"Phi kim duy nhất tồn tại ở thể lỏng ở điều kiện thường là ______ (viết kí hiệu hóa học).", a:"Br", hint:"Gợi ý: kí hiệu hóa học"},
+  {q:"Nhóm IA (trừ Hydrogen) được gọi là nhóm kim loại ______.", a:"kiềm", hint:"Gợi ý: điền một từ"},
+  {q:"Nhóm VIIIA gồm các nguyên tố được gọi là khí ______.", a:"hiếm", hint:"Gợi ý: điền một từ"},
+  {q:"Nguyên tố có kí hiệu hóa học Pb có tên tiếng Anh là ______.", a:"Lead", hint:"Gợi ý: tên tiếng Anh"},
+  {q:"Trong bảng tuần hoàn, chu kì là dãy các nguyên tố mà nguyên tử của chúng có cùng số ______ electron.", a:"lớp", hint:"Gợi ý: điền một từ"},
+  {q:"Nguyên tố Y thuộc chu kì 2, nhóm VIA; số proton trong hạt nhân nguyên tử của Y là ______.", a:"8", hint:"Gợi ý: điền số"}
+];
+
+/* ================== CẤU HÌNH ================== */
+const SO_C1 = 12, SO_C2 = 8, SO_C3 = 6;
+const DIEM_C1 = 0.25, DIEM_C2 = 0.5, DIEM_C3 = 0.5;
+/* Nếu muốn gửi kết quả về Google Sheet, thay URL bên dưới bằng URL của bạn */
+const SEND_URL = "https://script.google.com/macros/s/AKfycbyATsN-Y8CScjKTZY8pnCXD1JMNn5wnHfP2WVCd3JS298fN6bG5f9bhOQVghNk9faLYlQ/exec";
+
+const MAX_VIOLATIONS = 3;
+const MAX_LEAVE_SECONDS = 30;
+const GRACE_SECONDS = 1;
+const EXAM_DURATION = 45 * 60;
+
+/* ================== TIỆN ÍCH ================== */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+function fmt(sec){
+  sec = Math.max(0, Math.floor(sec));
+  const h = Math.floor(sec/3600);
+  const m = Math.floor((sec%3600)/60);
+  const s = sec%60;
+  return (h>0 ? pad2(h)+':' : '') + pad2(m)+':'+pad2(s);
+}
+function toast(msg, isWarn){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.toggle('warn', !!isWarn);
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+function norm(s){
+  if(s === null || s === undefined) return "";
+  let t = String(s).trim()
+    .replace(/\s+/g," ")
+    .replace(/,/g,".")
+    .replace(/−/g,"-")
+    .trim();
+  if(/^-?\d+\.\d+$/.test(t)){
+    const val = parseFloat(t);
+    if(Number.isInteger(val)) return String(val);
+    return String(val).replace(".", ",");
+  }
+  if(/^-?\d+$/.test(t)){
+    t = t.replace(/^(-?)0+(\d)/, "$1$2");
+    return t;
+  }
+  return t.toLowerCase();
+}
+
+function eqAns(a, b){
+  if(a === null || b === null) return false;
+  const fa = flatFormula(a);
+  const fb = flatFormula(b);
+  if(fa === fb) return true;
+  return norm(a) === norm(b);
+}
+
+/* ================== TRẠNG THÁI ================== */
+let state = {
+  p1:[], p2:[], p3:[],
+  graded:false,
+  sent:false,
+  diem:{c1:0,c2:0,c3:0,total:0},
+  startTime:0,
+  elapsedSeconds:0,
+  remainingSeconds: EXAM_DURATION,
+  timerId:null,
+  cauDung:"",
+  violations: 0,
+  violationLog: [],
+  leaveTime: 0,
+  leaveTimerId: null,
+  examStarted: false,
+  activeFillIndex: -1
+};
+
+/* ================== ĐỒNG HỒ ĐẾM NGƯỢC ================== */
+function startTimer(){
+  state.startTime = Date.now();
+  state.remainingSeconds = EXAM_DURATION;
+  updateTimerUI();
+  state.timerId = setInterval(()=>{
+    const elapsed = Math.floor((Date.now() - state.startTime)/1000);
+    state.elapsedSeconds = elapsed;
+    state.remainingSeconds = Math.max(0, EXAM_DURATION - elapsed);
+    updateTimerUI();
+    if(state.remainingSeconds <= 0 && !state.graded){
+      autoSubmit("Hết thời gian làm bài 45 phút");
+    }
+  }, 250);
+}
+function stopTimer(){
+  if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+  if(state.startTime){
+    const elapsed = Math.floor((Date.now() - state.startTime)/1000);
+    state.elapsedSeconds = Math.min(elapsed, EXAM_DURATION);
+    state.remainingSeconds = Math.max(0, EXAM_DURATION - elapsed);
+  }
+  updateTimerUI();
+}
+function updateTimerUI(){
+  const el = document.getElementById('timerInfo');
+  el.textContent = fmt(state.remainingSeconds);
+  el.className = 'val ' + (state.remainingSeconds <= 300 ? 'danger' : state.remainingSeconds <= 600 ? 'warn' : '');
+}
+function updateViolationUI(){
+  const el = document.getElementById('violationInfo');
+  el.textContent = state.violations + " / " + MAX_VIOLATIONS;
+  el.className = 'val ' + (state.violations === 0 ? 'ok' : state.violations < MAX_VIOLATIONS ? 'warn' : 'danger');
+}
+
+/* ================== TẠO ĐỀ ================== */
+function buildQuiz(){
+  state.graded = false;
+  state.sent = false;
+  state.diem = {c1:0,c2:0,c3:0,total:0};
+
+  state.p1 = shuffle(MCQ).slice(0, SO_C1).map(it => ({
+    q: it.q, correct: it.a, opts: shuffle(it.opts)
+  }));
+  state.p2 = shuffle(TF).slice(0, SO_C2).map(it => ({
+    q: it.q, correct: it.a
+  }));
+  state.p3 = shuffle(FILL).slice(0, SO_C3).map(it => ({
+    q: it.q, correct: it.a, hint: it.hint || ""
+  }));
+}
+
+/* ================== BÀN PHÍM CÔNG THỨC ================== */
+const SUB_KEYS = [
+  {label:"₀", val:"₀"}, {label:"₁", val:"₁"}, {label:"₂", val:"₂"},
+  {label:"₃", val:"₃"}, {label:"₄", val:"₄"}, {label:"₅", val:"₅"},
+  {label:"₆", val:"₆"}, {label:"₇", val:"₇"}, {label:"₈", val:"₈"},
+  {label:"₉", val:"₉"}
+];
+const CHEM_KEYS = ["C","H","O","N","Cl","Br","Na","Ca","S","n","+","-","=","→"];
+
+function buildKeypad(){
+  const subRow1 = SUB_KEYS.slice(0,5).map(k =>
+    `<button type="button" class="kp-btn sub-btn" data-insert="${k.val}">${k.label}</button>`).join('');
+  const subRow2 = SUB_KEYS.slice(5,10).map(k =>
+    `<button type="button" class="kp-btn sub-btn" data-insert="${k.val}">${k.label}</button>`).join('');
+
+  return `
+    <div class="keypad">
+      <div class="kp-title">⌨️ Bàn phím công thức hóa học</div>
+      <div class="kp-row kp-row-4">${subRow1}</div>
+      <div class="kp-row kp-row-4">${subRow2}</div>
+      <div class="kp-row kp-row-4">
+        ${CHEM_KEYS.map(k =>
+          `<button type="button" class="kp-btn" data-insert="${k}">${k}</button>`).join('')}
+      </div>
+      <div class="kp-row kp-row-4">
+        <button type="button" class="kp-btn action-btn" data-action="space">␣ Trống</button>
+        <button type="button" class="kp-btn action-btn" data-action="clear">Xoá hết</button>
+        <button type="button" class="kp-btn del-btn" data-action="back">⌫ Xoá 1</button>
+        <button type="button" class="kp-btn action-btn" data-action="close">▼ Ẩn bàn phím</button>
+        <button type="button" class="kp-btn action-btn" data-action="open" style="grid-column:span 2">▲ Mở bàn phím</button>
+      </div>
+      <div class="kp-hint">💡 Bấm <b>ký hiệu</b> → bấm <b>chỉ số dưới</b> để tạo công thức. Hệ thống chấp nhận cả <b>C2H5OH</b> và <b>C₂H₅OH</b>.</div>
+    </div>`;
+}
+
+/* ================== HIỂN THỊ ================== */
+const LETTERS = ['A','B','C','D'];
+function render(){
+  document.getElementById('p1box').innerHTML = state.p1.map((q,i)=>`
+    <div class="q" data-i="${i}">
+      <div class="qtext">Câu ${i+1}. ${h(q.q)}</div>
+      <div class="opts">
+        ${q.opts.map((o,j)=>`
+          <label class="opt" data-val="${o.replace(/"/g,'&quot;')}">
+            <input type="radio" name="p1_${i}" value="${o.replace(/"/g,'&quot;')}">
+            <span><b>${LETTERS[j]}.</b> ${h(o)}</span>
+          </label>`).join('')}
+      </div>
+    </div>`).join('');
+
+  document.getElementById('p2box').innerHTML = state.p2.map((q,i)=>`
+    <div class="q" data-i="${i}">
+      <div class="qtext">Câu ${i+1}. ${h(q.q)}</div>
+      <div class="tf">
+        <label class="opt" data-val="true">
+          <input type="radio" name="p2_${i}" value="true"><span>ĐÚNG</span>
+        </label>
+        <label class="opt" data-val="false">
+          <input type="radio" name="p2_${i}" value="false"><span>SAI</span>
+        </label>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('p3box').innerHTML = state.p3.map((q,i)=>`
+    <div class="q fill" data-i="${i}">
+      <div class="qtext">Câu ${i+1}. ${h(q.q)}</div>
+      <input type="text" inputmode="text" id="p3_${i}" placeholder="Bấm vào đây rồi dùng bàn phím bên dưới..." autocomplete="off">
+      <div class="chem-preview empty" id="preview_${i}">Xem trước công thức...</div>
+      <div class="kp-hint" style="text-align:center">💡 ${q.hint || "Gõ công thức, bấm chỉ số dưới nếu cần"}</div>
+    </div>`).join('');
+
+  const kp = document.createElement('div');
+  kp.id = 'globalKeypad';
+  kp.innerHTML = buildKeypad();
+  kp.style.display = 'none';
+  const p3box = document.getElementById('p3box');
+  p3box.appendChild(kp);
+
+  bindFillEvents();
+
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('reviewBox').innerHTML = '';
+  document.getElementById('btnSubmit').disabled = false;
+  document.getElementById('btnSubmit').textContent = "✅ CHẤM BÀI VÀ GỬI KẾT QUẢ";
+  document.getElementById('btnSend').style.display = 'none';
+}
+
+/* ================== SỰ KIỆN Ô ĐIỀN + BÀN PHÍM ================== */
+function bindFillEvents(){
+  const kp = document.getElementById('globalKeypad');
+
+  state.p3.forEach((q,i)=>{
+    const inp = document.getElementById('p3_'+i);
+    const prev = document.getElementById('preview_'+i);
+    if(!inp) return;
+
+    inp.addEventListener('focus', ()=>{
+      state.activeFillIndex = i;
+      kp.style.display = 'block';
+      const parent = inp.closest('.q');
+      parent.parentNode.insertBefore(kp, parent.nextSibling);
+      updatePreview(i);
+    });
+
+    inp.addEventListener('input', ()=> updatePreview(i));
+    inp.addEventListener('keyup', ()=> updatePreview(i));
+  });
+
+  kp.querySelectorAll('button[data-insert]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      insertToActive(btn.getAttribute('data-insert'));
+    });
+  });
+  kp.querySelectorAll('button[data-action]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const act = btn.getAttribute('data-action');
+      if(act === 'back') backspaceActive();
+      else if(act === 'clear') clearActive();
+      else if(act === 'space') insertToActive(' ');
+      else if(act === 'close'){ kp.style.display = 'none'; }
+      else if(act === 'open'){ kp.style.display = 'block'; }
+    });
+  });
+}
+
+function insertToActive(txt){
+  const i = state.activeFillIndex;
+  if(i < 0) return;
+  const inp = document.getElementById('p3_'+i);
+  if(!inp || inp.disabled) return;
+  const start = inp.selectionStart ?? inp.value.length;
+  const end   = inp.selectionEnd   ?? inp.value.length;
+  inp.value = inp.value.slice(0,start) + txt + inp.value.slice(end);
+  const pos = start + txt.length;
+  inp.setSelectionRange(pos, pos);
+  inp.focus();
+  updatePreview(i);
+}
+function backspaceActive(){
+  const i = state.activeFillIndex;
+  if(i < 0) return;
+  const inp = document.getElementById('p3_'+i);
+  if(!inp || inp.disabled) return;
+  const start = inp.selectionStart ?? inp.value.length;
+  const end   = inp.selectionEnd   ?? inp.value.length;
+  if(start !== end){
+    inp.value = inp.value.slice(0,start) + inp.value.slice(end);
+    inp.setSelectionRange(start,start);
+  } else if(start > 0){
+    inp.value = inp.value.slice(0,start-1) + inp.value.slice(start);
+    inp.setSelectionRange(start-1,start-1);
+  }
+  inp.focus();
+  updatePreview(i);
+}
+function clearActive(){
+  const i = state.activeFillIndex;
+  if(i < 0) return;
+  const inp = document.getElementById('p3_'+i);
+  if(!inp || inp.disabled) return;
+  inp.value = "";
+  inp.focus();
+  updatePreview(i);
+}
+
+function updatePreview(i){
+  const inp = document.getElementById('p3_'+i);
+  const prev = document.getElementById('preview_'+i);
+  if(!inp || !prev) return;
+  const raw = inp.value.trim();
+  if(!raw){
+    prev.classList.add('empty');
+    prev.textContent = "Xem trước công thức...";
+    return;
+  }
+  prev.classList.remove('empty');
+  prev.innerHTML = prettyFormula(raw);
+}
+
+function prettyFormula(s){
+  let t = String(s);
+  t = subToNum(t);
+  t = supToNum(t);
+  t = t.replace(/([A-Za-z\)])(\d+)/g, (m,ch,num)=>{
+    const subs = num.split('').map(d => "₀₁₂₃₄₅₆₇₈₉"[+d]).join('');
+    return ch + subs;
+  });
+  return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* ================== CHẤM BÀI ================== */
+function grade(autoSubmit, reason){
+  if(state.graded){ toast("Bạn đã nộp bài rồi!"); return; }
+
+  const name = document.getElementById('sName').value.trim();
+  const cls  = document.getElementById('sClass').value.trim();
+
+  if(!autoSubmit){
+    if(!name || !cls){
+      toast("Vui lòng nhập Họ tên và Lớp trước khi chấm bài!");
+      return;
+    }
+    if(!confirm("Bạn có chắc chắn muốn NỘP BÀI? Mỗi học sinh chỉ được làm 1 lần duy nhất.")) return;
+  } else {
+    toast("⚠️ TỰ ĐỘNG NỘP BÀI: " + reason, true);
+  }
+
+  stopTimer();
+  const timeThisAttempt = state.elapsedSeconds;
+
+  let d1 = 0, d2 = 0, d3 = 0;
+  const dung1 = [], dung2 = [], dung3 = [];
+  const reviewData = {p1:[], p2:[], p3:[]};
+
+  state.p1.forEach((q,i)=>{
+    const sel = document.querySelector(`input[name="p1_${i}"]:checked`);
+    const chosen = sel ? sel.value : null;
+    const ok = chosen !== null && eqAns(chosen, q.correct);
+    if(ok){ d1 += DIEM_C1; dung1.push("C" + (i+1)); }
+    reviewData.p1.push({q:q.q, chosen:chosen, correct:q.correct, ok:ok});
+  });
+
+  state.p2.forEach((q,i)=>{
+    const sel = document.querySelector(`input[name="p2_${i}"]:checked`);
+    const chosen = sel ? (sel.value === "true") : null;
+    const ok = chosen === q.correct;
+    if(ok){ d2 += DIEM_C2; dung2.push("C" + (i+1)); }
+    reviewData.p2.push({q:q.q, chosen:chosen, correct:q.correct, ok:ok});
+  });
+
+  state.p3.forEach((q,i)=>{
+    const inp = document.getElementById('p3_'+i);
+    const val = inp ? inp.value.trim() : "";
+    const ok = eqAns(val, q.correct);
+    if(ok){ d3 += DIEM_C3; dung3.push("C" + (i+1)); }
+    reviewData.p3.push({q:q.q, chosen:val, correct:q.correct, ok:ok});
+  });
+
+  const total = d1 + d2 + d3;
+  state.diem = {c1:d1, c2:d2, c3:d3, total:total};
+  state.graded = true;
+  state.elapsedSeconds = timeThisAttempt;
+
+  state.cauDung =
+    "P1[" + (dung1.length ? dung1.join(" ") : "không có") + "] " +
+    "P2[" + (dung2.length ? dung2.join(" ") : "không có") + "] " +
+    "P3[" + (dung3.length ? dung3.join(" ") : "không có") + "]";
+
+  document.querySelectorAll('#p1box input, #p2box input, #p3box input')
+    .forEach(inp => { inp.disabled = true; });
+  document.getElementById('sName').disabled = true;
+  document.getElementById('sClass').disabled = true;
+  document.getElementById('btnSubmit').disabled = true;
+  document.getElementById('btnSubmit').textContent = "🚫 ĐÃ NỘP BÀI";
+
+  document.getElementById('scoreBig').textContent =
+    (Math.round(total*100)/100).toFixed(2).replace(/\.00$/,'') + " / 10";
+  document.getElementById('scoreDetail').innerHTML = `
+    <div>Phần I: ${Math.round(d1*100)/100} / 3</div>
+    <div>Phần II: ${Math.round(d2*100)/100} / 4</div>
+    <div>Phần III: ${Math.round(d3*100)/100} / 3</div>`;
+
+  document.getElementById('timeResult').innerHTML =
+    `⏱️ Thời gian làm bài: <b>${fmt(timeThisAttempt)}</b> / 45:00`;
+
+  document.getElementById('reviewBox').innerHTML = renderReview(reviewData);
+
+  document.getElementById('result').classList.add('show');
+  document.getElementById('result').scrollIntoView({behavior:'smooth', block:'center'});
+
+  const kp = document.getElementById('globalKeypad');
+  if(kp) kp.style.display = 'none';
+
+  sendResult(reason || "");
+}
+
+/* ================== RENDER PHẦN KIỂM TRA ĐÁP ÁN ================== */
+function renderReview(data){
+  let html = '';
+
+  html += `<h2>📋 KIỂM TRA ĐÁP ÁN – PHẦN I (Trắc nghiệm)</h2>`;
+  data.p1.forEach((r,i)=>{
+    const badge = r.ok
+      ? `<span class="review-badge ok">✔ ĐÚNG</span>`
+      : `<span class="review-badge no">✘ SAI</span>`;
+    const chosenTxt = r.chosen !== null ? r.chosen : "(chưa chọn)";
+    const cls = r.ok ? 'correct' : 'wrong';
+    html += `
+      <div class="review-item ${cls}">
+        <div class="review-q">Câu ${i+1}. ${h(r.q)} ${badge}</div>
+        <div class="review-line">Bạn chọn: <span class="you ${r.ok?'ok':'no'}">${h(chosenTxt)}</span></div>
+        ${r.ok ? '' : `<div class="review-line">Đáp án đúng: <span class="ok">${h(r.correct)}</span></div>`}
+      </div>`;
+  });
+
+  html += `<h2>📋 KIỂM TRA ĐÁP ÁN – PHẦN II (Đúng / Sai)</h2>`;
+  data.p2.forEach((r,i)=>{
+    const badge = r.ok
+      ? `<span class="review-badge ok">✔ ĐÚNG</span>`
+      : `<span class="review-badge no">✘ SAI</span>`;
+    const chosenTxt = r.chosen === null ? "(chưa chọn)" : (r.chosen ? "ĐÚNG" : "SAI");
+    const correctTxt = r.correct ? "ĐÚNG" : "SAI";
+    const cls = r.ok ? 'correct' : 'wrong';
+    html += `
+      <div class="review-item ${cls}">
+        <div class="review-q">Câu ${i+1}. ${h(r.q)} ${badge}</div>
+        <div class="review-line">Bạn chọn: <span class="you ${r.ok?'ok':'no'}">${chosenTxt}</span></div>
+        ${r.ok ? '' : `<div class="review-line">Đáp án đúng: <span class="ok">${correctTxt}</span></div>`}
+      </div>`;
+  });
+
+  html += `<h2>📋 KIỂM TRA ĐÁP ÁN – PHẦN III (Điền từ)</h2>`;
+  data.p3.forEach((r,i)=>{
+    const badge = r.ok
+      ? `<span class="review-badge ok">✔ ĐÚNG</span>`
+      : `<span class="review-badge no">✘ SAI</span>`;
+    const chosenTxt = r.chosen ? r.chosen : "(chưa điền)";
+    const cls = r.ok ? 'correct' : 'wrong';
+    html += `
+      <div class="review-item ${cls}">
+        <div class="review-q">Câu ${i+1}. ${h(r.q)} ${badge}</div>
+        <div class="review-line">Bạn điền: <span class="you ${r.ok?'ok':'no'}">${h(chosenTxt)}</span></div>
+        ${r.ok ? '' : `<div class="review-line">Đáp án đúng: <span class="review-ans ok">${h(r.correct)}</span></div>`}
+      </div>`;
+  });
+
+  html += `<div class="review-sub">💡 Đáp án Phần III được chấp nhận không phân biệt chữ hoa/thường và có/không có chỉ số dưới.</div>`;
+
+  return html;
+}
+
+/* ================== GỬI KẾT QUẢ ================== */
+async function sendResult(reason){
+  if(!state.graded){ toast("Hãy chấm bài trước khi gửi kết quả!"); return; }
+  if(state.sent){ toast("Kết quả đã được gửi rồi!"); return; }
+
+  const name = document.getElementById('sName').value.trim() || "(chưa nhập)";
+  const cls  = document.getElementById('sClass').value.trim() || "(chưa nhập)";
+
+  const viPhamInfo = state.violations === 0
+    ? ""
+    : ` | VI PHẠM: ${state.violations} lần rời tab${reason ? " – " + reason : ""}`;
+
+  const data = {
+    hoTen: name,
+    lop: cls,
+    diem: Math.round(state.diem.total*100)/100,
+    cauDung: state.cauDung + viPhamInfo
+  };
+
+  const btnSend = document.getElementById('btnSend');
+  btnSend.disabled = true;
+
+  try{
+    await fetch(SEND_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(data)
+    });
+    state.sent = true;
+    toast("✅ Đã gửi kết quả thành công!");
+  }catch(e){
+    try{
+      const qs = new URLSearchParams(data).toString();
+      await fetch(SEND_URL + "?" + qs, {mode:'no-cors'});
+      state.sent = true;
+      toast("✅ Đã gửi kết quả thành công!");
+    }catch(err){
+      toast("❌ Gửi thất bại! Bấm nút GỬI LẠI để thử lại.");
+      btnSend.disabled = false;
+      btnSend.style.display = 'block';
+      btnSend.textContent = "📤 GỬI LẠI KẾT QUẢ";
+    }
+  }
+}
+
+/* =============================================================
+   CHỐNG GIAN LẬN
+   ============================================================= */
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('long-press', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+document.addEventListener('selectstart', e => {
+  if(e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA'){
+    e.preventDefault();
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'PrintScreen' || e.keyCode === 44){
+    e.preventDefault();
+    flashBlur("Phím chụp màn hình đã bị vô hiệu hoá");
+  }
+  if(e.metaKey && e.shiftKey && ['3','4','5'].includes(e.key)) e.preventDefault();
+  if(e.ctrlKey && e.shiftKey && e.key === 'S') e.preventDefault();
+  if(e.key === 'F12') e.preventDefault();
+});
+
+document.addEventListener('keyup', function(e){
+  if(e.key === 'PrintScreen' || e.keyCode === 44){
+    navigator.clipboard && navigator.clipboard.writeText("").catch(()=>{});
+  }
+});
+
+function flashBlur(msg){
+  const body = document.body;
+  body.classList.add('blurred');
+  const ov = document.getElementById('blurOverlay');
+  ov.classList.add('show');
+  const sub = ov.querySelector('.sub');
+  if(sub) sub.innerHTML = msg + "<br>Hành vi này đã được ghi lại.";
+  setTimeout(()=>{
+    body.classList.remove('blurred');
+    ov.classList.remove('show');
+  }, 1500);
+}
+
+function handleLeave(){
+  if(!state.examStarted || state.graded) return;
+
+  state.leaveTime = Date.now();
+  state.violations += 1;
+  state.violationLog.push({
+    time: new Date().toLocaleTimeString('vi-VN'),
+    type: 'leave'
+  });
+  updateViolationUI();
+
+  document.body.classList.add('blurred');
+  document.getElementById('blurOverlay').classList.add('show');
+
+  if(state.violations >= MAX_VIOLATIONS){
+    autoSubmit("Đã rời màn hình đủ " + MAX_VIOLATIONS + " lần");
+    return;
+  }
+
+  if(state.leaveTimerId) clearTimeout(state.leaveTimerId);
+  state.leaveTimerId = setTimeout(()=>{
+    autoSubmit("Rời màn hình quá " + MAX_LEAVE_SECONDS + " giây");
+  }, MAX_LEAVE_SECONDS * 1000);
+}
+
+function handleReturn(){
+  if(!state.examStarted || state.graded) return;
+
+  const leftDur = state.leaveTime ? (Date.now() - state.leaveTime)/1000 : 0;
+
+  if(state.leaveTimerId){ clearTimeout(state.leaveTimerId); state.leaveTimerId = null; }
+
+  if(leftDur < GRACE_SECONDS && state.violations > 0){
+    state.violations -= 1;
+    state.violationLog.pop();
+    updateViolationUI();
+    document.body.classList.remove('blurred');
+    document.getElementById('blurOverlay').classList.remove('show');
+    return;
+  }
+
+  document.body.classList.remove('blurred');
+  document.getElementById('blurOverlay').classList.remove('show');
+  showWarnModal();
+}
+
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden) handleLeave();
+  else handleReturn();
+});
+
+window.addEventListener('blur', function(){
+  setTimeout(()=>{
+    if(document.hidden || !document.hasFocus()){
+      if(!document.body.classList.contains('blurred')) handleLeave();
+    }
+  }, 100);
+});
+window.addEventListener('focus', function(){
+  if(document.body.classList.contains('blurred')){
+    handleReturn();
+  }
+});
+
+window.addEventListener('beforeunload', function(e){
+  if(state.examStarted && !state.graded){
+    e.preventDefault();
+    e.returnValue = "Bài làm sẽ bị mất. Bạn có chắc muốn rời đi?";
+    return e.returnValue;
+  }
+});
+
+function showWarnModal(){
+  const modal = document.getElementById('warnModal');
+  const countEl = document.getElementById('warnCount');
+  const msgEl = document.getElementById('warnMsg');
+
+  countEl.textContent = `Lần ${state.violations} / ${MAX_VIOLATIONS}`;
+  msgEl.textContent = "Bạn vừa rời khỏi màn hình làm bài. Hệ thống đã ghi nhận hành vi này.";
+
+  if(state.violations === MAX_VIOLATIONS - 1){
+    msgEl.textContent = "⚠️ CHÚ Ý: Bạn chỉ còn 1 lần nữa. Vi phạm tiếp theo sẽ bị tự động nộp bài!";
+  }
+
+  modal.classList.add('show');
+}
+
+document.getElementById('warnBtn').addEventListener('click', function(){
+  document.getElementById('warnModal').classList.remove('show');
+});
+
+function autoSubmit(reason){
+  if(state.graded) return;
+  if(state.leaveTimerId){ clearTimeout(state.leaveTimerId); state.leaveTimerId = null; }
+  document.body.classList.remove('blurred');
+  document.getElementById('blurOverlay').classList.remove('show');
+  document.getElementById('warnModal').classList.remove('show');
+  grade(true, reason);
+}
+
+/* ================== BẮT ĐẦU LÀM BÀI ================== */
+function startExam(){
+  document.getElementById('startOverlay').classList.add('hide');
+
+  const el = document.documentElement;
+  const reqFS = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+  if(reqFS){
+    reqFS.call(el).catch(()=>{});
+  }
+
+  if(screen.orientation && screen.orientation.lock){
+    screen.orientation.lock('portrait').catch(()=>{});
+  }
+
+  state.examStarted = true;
+  state.violations = 0;
+  state.violationLog = [];
+  updateViolationUI();
+
+  buildQuiz();
+  render();
+  startTimer();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('btnStart').addEventListener('click', startExam);
+document.getElementById('btnSubmit').addEventListener('click', () => grade(false));
+document.getElementById('btnSend').addEventListener('click', () => sendResult(""));
+</script>
+</body>
+</html>
